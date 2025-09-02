@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <title>Document</title>
+</head>
+<body>
+    <header>
+        <img src="assets/📝Notes.svg">
+        <div class="wrapper">
+            <img src="assets/icons/notes.svg">
+            <p>Всего заметок: <span class="counter">0</span> </p>
+        </div>
+    </header>
+    <main>
+        <form>
+            <div>
+                <label for="title"> Название заметки
+                    <input class="title" name="title" type="text" placeholder="Напишите название новой заметки...">
+                </label>
+            </div>
+            <div class="block">
+                <label> Описание новой заметки
+                    <input class="description" name="description" type="text" placeholder="Напишите описание новой заметки...">
+                </label>
+                <div class="color-wrapper">
+                    <fieldset class="fieldset">
+                        <legend class="label">Выберите цвет заметки</legend>
+                        <ul class="radio-list">
+                            <li>
+                                <input checked class="radio" type="radio" name="color" value="yellow" aria-label="yellow" />
+                            </li>
+                            <li>
+                                <input class="radio" type="radio" name="color" value="red" aria-label="red" />
+                            </li>
+                            <li>
+                                <input class="radio" type="radio" name="color" value="green" aria-label="green" />
+                            </li>
+                            <li>
+                                <input class="radio" type="radio" name="color" value="blue" aria-label="blue" />
+                            </li>
+                            <li>
+                                <input class="radio" type="radio" name="color" value="purple" aria-label="purple" />
+                            </li>
+                        </ul>
+                    </fieldset>
+                    <button class="submit-btn"><img src="assets/icons/plus-svgrepo-com 1.svg">Добавить заметку</button>
+                </div>
+            </div>
+        </form>
+        <section class="list-view">
+            <div class="checkbox">
+                <img class="checkbox-img" src="assets/icons/checkbox-inactive.svg">
+                <p class="checkbox-text">Показать только избранные заметки</p>
+            </div>
+            <ul class="ul-notes">
+                <!-- <li class="note">
+                    <div class="note-header">
+                        <p class="note-title"></p>
+                        <div class="note-btns">
+                            <img src="assets/heart-inactive.svg">
+                            <img src="assets/trash.svg">
+                        </div>
+                    </div>
+                    <div class="note-container">
+                        <p class="note-description"></p>
+                    </div>
+                </li> -->
+            </ul>
+            <div class="message-container">
+                <div class="done"><img src="assets/icons/Done.svg">Заметка добавлена!</div>
+                <div class="error"><img src="assets/icons/warning.svg">Максимальная длина заголовка - 50 символов</div>
+                <div class="warning"><img src="assets/icons/warning.svg">Максимальная длина заметки - 200 символов</div>
+            </div>
+            <p class="empty-list">У вас нет еще ни одной заметки. <br>Заполните поля выше и создайте свою первую заметку!</p>
+        </section>
+    </main>
+<script src="index.js"></script>
+</body>
+</html>
+
+
+
+
