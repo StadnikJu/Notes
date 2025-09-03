@@ -1,3 +1,7 @@
+const lengthTitle = 50;
+const lengthDescription = 200;
+const messageTimeout = 3000;
+
 const model = {
     notes: [],
     isFiltered: false,
@@ -67,9 +71,9 @@ const view = {
             // получаем цвет 
             const color = form.elements['color'].value;
             // показываем смс об ошибке
-            if(inputTitle.value.length > 50) {
+            if(inputTitle.value.length > lengthTitle) {
                 error.style.display = "flex";
-            } else if(inputDescription.value.length > 200) {
+            } else if(inputDescription.value.length > lengthDescription) {
                 warning.style.display = "flex";
             } else {
                 done.style.display = "flex";
@@ -81,7 +85,7 @@ const view = {
                 error.style.display = "none";
                 done.style.display = "none";
                 warning.style.display = "none";
-            }, 3000);
+            }, messageTimeout);
         });
 
         // 4 получаем доступ к галочке на тексте и меняем иконки
@@ -123,9 +127,17 @@ const view = {
         const section = document.querySelector('.list-view');
         const ul = document.querySelector('.ul-notes');
         ul.innerHTML = '';
+        
+        // 5 получаем доступ к галочке и меняем лого 
+        const checkboxImg = document.querySelector('.checkbox-img');
+        if(model.isFiltered) {
+            checkboxImg.setAttribute('src', 'assets/icons/checkbox-active.svg');
+        } else {
+            checkboxImg.setAttribute('src', 'assets/icons/checkbox-inactive.svg');
+        }
         // массив для отображения избранных
         let displayNotes = [];
-        if(model.isFiltered === true){
+        if(model.isFiltered){
             displayNotes = notes.filter((element) => {
                 return element.isDone === true;
             })
@@ -134,7 +146,7 @@ const view = {
         }
         displayNotes.forEach((element) => {
             ul.innerHTML += `
-                <li class="note" id="${element.id}">
+               <li class="note" id="${element.id}">
                     <div class="note-header ${element.color}">
                         <p class="note-title">${element.title}</p>
                         <div class="note-btns">
@@ -146,20 +158,12 @@ const view = {
                         <p class="note-description">${element.description}</p>
                     </div>
                 </li>
-            `
+            ` 
         });
 
         // 4 Если у нас есть заметки, показывать текст
         const checkbox = document.querySelector('.checkbox');
         checkbox.style.display = notes.length !== 0 ? 'flex' : 'none';
-        
-        // 5 получаем доступ к галочке и меняем лого 
-        const checkboxImg = document.querySelector('.checkbox-img');
-        if(model.isFiltered === true) {
-            checkboxImg.setAttribute('src', 'assets/icons/checkbox-active.svg');
-        } else {
-            checkboxImg.setAttribute('src', 'assets/icons/checkbox-inactive.svg');
-        }
     },
 }
 
@@ -184,12 +188,3 @@ const controller = {
 }
 
 view.init();
-
-
-
-
-
-
-
-
-

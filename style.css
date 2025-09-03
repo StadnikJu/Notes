@@ -116,8 +116,13 @@ input::placeholder {
     justify-content: space-between;
 }
 
-fieldset, legend{
+fieldset{
   all: unset;
+}
+
+legend {
+    all: unset;
+    margin-bottom: 10px;
 }
 
 .label {
